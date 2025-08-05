@@ -118,11 +118,10 @@ class SelectDestinationView extends StatelessWidget {
                   padding: EdgeInsetsDirectional.only(top: screenWidth(15)),
                   child: CustomButton(
                     fixedSize: Size(screenWidth(1), screenHeight(15)),
-                    ontap: () {
-                      // التعامل مع التأكيد
-                      Get.snackbar("well done", "تم تأكيد الوجهة",
+                    ontap: () async {
+                      Get.snackbar("تم بنجاح", "تم تأكيد الوجهة",
                           backgroundColor: AppColors.greencolor,
-                          colorText: Colors.white);
+                          colorText: Colors.black);
                     },
                     text: 'Done',
                   ),

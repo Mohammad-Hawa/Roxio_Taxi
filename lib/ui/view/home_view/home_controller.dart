@@ -1,14 +1,16 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 import 'package:roxio_taxi/core/services/location_service.dart';
+import 'package:roxio_taxi/ui/view/home_view/home_view.dart';
 
 class HomeController extends GetxController {
   RxString address = ''.obs;
   final LocationService locationService = LocationService();
   var userLocation = Rxn<LatLng>();
   GoogleMapController? mapController;
-
+  RxInt isselected = 0.obs;
   RxList<String> images = [
     'assets/image/png/Path 21.png',
     'assets/image/png/Path 20.png',
@@ -19,6 +21,10 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     getUserLocation();
+  }
+
+  void selectCar(int index) {
+    isselected.value = index;
   }
 
   Future<void> getUserLocation() async {
@@ -74,4 +80,6 @@ class HomeController extends GetxController {
       print("❌ لم يتم تحميل الموقع بعد أو الخريطة غير جاهزة");
     }
   }
+
+
 }

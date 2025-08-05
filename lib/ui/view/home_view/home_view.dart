@@ -8,11 +8,12 @@ import 'package:roxio_taxi/ui/shared/utils.dart';
 import 'package:roxio_taxi/ui/view/deatils_bus/pay_ticket_view.dart';
 import 'package:roxio_taxi/ui/view/home_view/custom_car/custom_car.dart';
 import 'package:roxio_taxi/ui/view/home_view/home_controller.dart';
+import 'package:roxio_taxi/ui/view/my_trips/my_trips.dart';
+import 'package:roxio_taxi/ui/view/select_destination/select_destination_view.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
-  final HomeController controller = Get.put(HomeController());
-
+  final HomeController controller = Get.put(HomeController(), permanent: true);
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -91,6 +92,7 @@ class HomeView extends StatelessWidget {
             Positioned(
               bottom: screenWidth(25),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   SizedBox(
                     width: screenWidth(1),
@@ -101,22 +103,33 @@ class HomeView extends StatelessWidget {
                       scrollDirection: Axis.horizontal,
                       itemCount: controller.images.length,
                       itemBuilder: (context, index) {
-                        return CustomCar(
+                        return Obx(() {
+                          final isSelected =
+                              controller.isselected.value == index;
+
+                          return CustomCar(
+                            isselected: isSelected,
+                            ontap: () {
+                              controller.selectCar(index);
+                            },
                             imagecar: controller.images[index],
-                            namecar: controller.cartype[index]);
+                            namecar: controller.cartype[index],
+                          );
+                        });
                       },
                     ),
                   ),
                   CustomButton(
-                      ontap: () {
-                        Get.to(PayTicketView());
-                      },
-                      text: 'Send Request')
+                    ontap: () {
+                      Get.to(PayTicketView());
+                    },
+                    text: 'Send Request',
+                  )
                 ],
               ),
-            )
+            ),
             // Positioned(
-            //   bottom: screenWidth(25),s
+            //   bottom: screenWidth(25),
             //   right: screenWidth(6),
             //   child: Column(
             //     children: [
@@ -167,8 +180,8 @@ class HomeView extends StatelessWidget {
             //         ],
             //       ),
             //       InkWell(
-            //         onTap: () {
-            //           Get.to(SelectDestinationView());
+            //         onTap: () async {
+            //           await Get.to(SelectDestinationView());
             //         },
             //         child: Container(
             //           margin: EdgeInsetsDirectional.only(
@@ -222,3 +235,53 @@ class HomeView extends StatelessWidget {
     );
   }
 }
+
+// void showCarSelectionBottomSheet(HomeController controller) {
+//   Get.bottomSheet(
+//     Container(
+//       width: screenWidth(1),
+//       height: screenHeight(4),
+//       decoration: BoxDecoration(
+//           color: AppColors.withcolor, borderRadius: BorderRadius.circular(25)),
+//       child: Column(
+//         mainAxisAlignment: MainAxisAlignment.end,
+//         children: [
+//           SizedBox(
+//             width: screenWidth(1),
+//             height: screenHeight(8),
+//             child: ListView.builder(
+//               padding: EdgeInsetsDirectional.only(bottom: screenWidth(25)),
+//               scrollDirection: Axis.horizontal,
+//               itemCount: controller.images.length,
+//               itemBuilder: (context, index) {
+//                 return Obx(() {
+//                   final isSelected = controller.isselected.value == index;
+
+//                   return CustomCar(
+//                     isselected: isSelected,
+//                     ontap: () {
+//                       controller.selectCar(index);
+//                     },
+//                     imagecar: controller.images[index],
+//                     namecar: controller.cartype[index],
+//                   );
+//                 });
+//               },
+//             ),
+//           ),
+//           CustomButton(
+//             ontap: () {
+//               Get.to(PayTicketView());
+//             },
+//             text: 'Send Request',
+//           )
+//         ],
+//       ),
+//     ),
+//     isDismissible: true,
+//     backgroundColor: Colors.transparent,
+//     shape: RoundedRectangleBorder(
+//       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+//     ),
+//   );
+// }

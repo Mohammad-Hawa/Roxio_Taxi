@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:roxio_taxi/ui/shared/colors.dart';
+import 'package:roxio_taxi/ui/shared/custom_widget/text_custom.dart';
 import 'package:roxio_taxi/ui/shared/shared_widget/custom_button.dart';
+import 'package:roxio_taxi/ui/shared/utils.dart';
 import 'package:roxio_taxi/ui/view/deatils_bus/PinVerificationDialog.dart';
 import 'pay_ticket_controller.dart';
 
@@ -22,7 +24,7 @@ class PayTicketView extends StatelessWidget {
         body: Padding(
           padding: EdgeInsets.all(16.0),
           child: Obx(
-            () => Column(
+            () => ListView(
               children: [
                 // تفاصيل الرحلة
                 Card(
@@ -34,27 +36,118 @@ class PayTicketView extends StatelessWidget {
                     padding: const EdgeInsets.all(15.0),
                     child: Column(
                       children: [
-                        Text('Your ride is',
-                            style: TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.bold)),
-                        SizedBox(height: 10),
-                        Text('SYP 100',
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            )),
-                        SizedBox(height: 10),
+                        CustomText(
+                            text: 'Your ride is',
+                            styleType: TextStyleType.TITLE),
+                        Padding(
+                          padding: EdgeInsetsDirectional.only(
+                              top: screenWidth(35), bottom: screenWidth(35)),
+                          child: CustomText(
+                              text: 'SYP 100',
+                              styleType: TextStyleType.SUBTITLE),
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.calendar_today, size: 16),
-                            SizedBox(width: 5),
+                            SizedBox(width: screenWidth(35)),
                             Text('${controller.formattedDate}'),
-                            SizedBox(width: 15),
+                              SizedBox(width: screenWidth(35)),
                             Icon(Icons.access_time, size: 16),
-                            SizedBox(width: 5),
+                              SizedBox(width: screenWidth(35)),
                             Text('${controller.formattedTime}'),
                           ],
+                        ),
+                        Container(
+                          margin: EdgeInsetsDirectional.only(
+                              top: screenWidth(25), bottom: screenWidth(25)),
+                          height: screenWidth(4),
+                          width: screenWidth(4),
+                          decoration: BoxDecoration(
+                              color: AppColors.withcolor,
+                              border: Border.all(color: AppColors.blackcolor),
+                              shape: BoxShape.circle),
+                          child: Icon(Icons.person),
+                        ),
+                        Row(
+                          children: [
+                            CustomText(
+                              text: 'Car Number :',
+                              styleType: TextStyleType.SUBTITLE,
+                              color: AppColors.greencolor,
+                            ),
+                            SizedBox(
+                              width: screenWidth(55),
+                            ),
+                            CustomText(
+                              text: '84761',
+                              styleType: TextStyleType.SUBTITLE,
+                              fontWeight: FontWeight.normal,
+                              color: AppColors.maincolor,
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsetsDirectional.only(
+                              bottom: screenWidth(35), top: screenWidth(35)),
+                          child: Row(
+                            children: [
+                              CustomText(
+                                text: 'Driver Name :',
+                                styleType: TextStyleType.SUBTITLE,
+                                color: AppColors.greencolor,
+                              ),
+                              SizedBox(
+                                width: screenWidth(55),
+                              ),
+                              CustomText(
+                                text: 'Michael Douglas',
+                                styleType: TextStyleType.SUBTITLE,
+                                fontWeight: FontWeight.normal,
+                                color: AppColors.maincolor,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            CustomText(
+                              text: 'Driver Name :',
+                              styleType: TextStyleType.SUBTITLE,
+                              color: AppColors.greencolor,
+                            ),
+                            SizedBox(
+                              width: screenWidth(55),
+                            ),
+                            CustomText(
+                              text: 'Michael Douglas',
+                              styleType: TextStyleType.SUBTITLE,
+                              fontWeight: FontWeight.normal,
+                              color: AppColors.maincolor,
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsetsDirectional.only(top: screenWidth(35)),
+                          child: Row(
+                            children: [
+                              CustomText(
+                                text: 'Car Color :',
+                                styleType: TextStyleType.SUBTITLE,
+                                color: AppColors.greencolor,
+                              ),
+                              SizedBox(
+                                width: screenWidth(55),
+                              ),
+                              CustomText(
+                                text: 'White',
+                                styleType: TextStyleType.SUBTITLE,
+                                fontWeight: FontWeight.normal,
+                                color: AppColors.maincolor,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -137,7 +230,7 @@ class PayTicketView extends StatelessWidget {
                             version: QrVersions.auto,
                             size: 200.0,
                           ),
-                          SizedBox(height: 10),
+                            SizedBox(width: screenWidth(5)),
                           Text('Scan the QR code in the bus',
                               style: TextStyle(
                                   fontSize: 16, fontWeight: FontWeight.bold)),
