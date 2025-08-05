@@ -1,0 +1,34 @@
+buildscript {
+     ext.kotlin_version = '1.9.0'  // تحديث Kotlin إلى الإصدار 1.9.0
+    repositories {
+        google()  // إضافة Google repository
+        mavenCentral()  // إضافة Maven repository
+    }
+    dependencies {
+        // تأكد من استخدام إصدار Gradle متوافق مع Kotlin
+        classpath 'com.android.tools.build:gradle:7.3.0'  // تحديث Android Gradle Plugin إلى الإصدار 7.3.0 أو الإصدار الذي يتوافق مع Kotlin 1.9.0
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"  // تأكد من أن إصدار Kotlin متوافق
+    }
+}
+
+allprojects {
+    repositories {
+        google()  // إضافة Google repository
+        mavenCentral()  // إضافة Maven repository
+    }
+}
+
+rootProject.buildDir = "../build"  // تحديد مكان حفظ ملفات البناء
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"  // تحديد مكان ملفات البناء لكل مشروع فرعي
+}
+
+subprojects {
+    project.evaluationDependsOn(":app")  // تحديد ترتيب التقييم للمشروعات الفرعية
+}
+
+// تعريف مهمة لتنظيف البناء
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir  // حذف ملف البناء الجذري
+}
